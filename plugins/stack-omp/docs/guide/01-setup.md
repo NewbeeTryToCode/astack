@@ -23,9 +23,9 @@ Run:
 
 [`/skill:stack-setup-pstack`](../../skills/stack-setup-pstack/SKILL.md) detects the models you have access to, asks for a reasoning budget, shows you each role (code delegates, judgment, the review panels), and asks what you want. Answer the questions. It writes `~/.omp/agent/RULES.md`, a small rule every pstack skill reads.
 
-The setup skill picks from `omp models --json`. It uses `xhigh` by default, lifts a model to its highest supported level under `unlimited`, and never exceeds `max`. A model that does not support the chosen level uses the highest level it does support.
+The defaults are the same as the `large` budget. Code, prose, and judgment run on Opus 5.5 at `xhigh` reasoning, and the review panels and swarm workers run at `high`. No role runs above `xhigh`. Outside a review panel, Fable 5.2 runs only when you name it for a task or after two Opus 5.5 runs of the same brief fail their check. `medium` lowers each role one level and `small` lowers it two, and both spend fewer tokens.
 
-You only override what you care about. A role with no line in the rule keeps the skill's default. To restore a default, delete that role's line. A rerun of `/skill:stack-setup-pstack` keeps any role whose model differs from the default. When a default changes, a rule written before the change still pins the old default, so delete those role lines, or delete the file, then run `/skill:stack-setup-pstack` again.
+You only override what you care about. A role with no line in the rule keeps the skill's default. To restore a default, delete that role's line. A rerun of `/skill:stack-setup-pstack` keeps any role whose model differs from the default. When a default changes, a rule written before the change still pins the old default until you run `/skill:stack-setup-pstack` again. That run replaces the old defaults it recognizes, tells you which, and keeps your other choices. To drop a pin it does not recognize, delete that role's line or the file first.
 
 A role with no selector runs on the session model. Panels are lists; one subagent runs per entry, and the list length sets the panel size. Setup also configures `swarm workers`, the default for every swarm worker unless a race names a model for each arm.
 
@@ -58,7 +58,7 @@ Pick something real but small, and describe it the way you'd describe it to a co
 /poteto-mode add a --json flag to this command. text output stays byte-identical. verify both.
 ```
 
-Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt. If `/skill:stack-poteto-mode` skips a step, the step stays in the list with `skip: <reason>`, so you can see what it chose not to do.
+Watch the todo list. Its first items are the matched playbook's steps copied in, the Feature playbook for this prompt.
 
 From here you can type normal follow-ups. To keep `/skill:stack-poteto-mode` on for the whole chat, use omp's plan mode or loop mode. A plain invocation attaches the skill to one message, and it fades as the chat moves on.
 

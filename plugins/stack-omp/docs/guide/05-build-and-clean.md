@@ -56,7 +56,7 @@ In context, that's enough. [`/skill:stack-tdd`](../../skills/stack-tdd/SKILL.md)
 
 ## Clean before you commit
 
-The [Opening a PR playbook](../../skills/stack-poteto-mode/playbooks/opening-a-pr.md) runs `/skill:stack-deslop` on the diff before each commit and applies [`/skill:stack-unslop`](../../skills/stack-unslop/SKILL.md) to the PR description and commit bodies. `/skill:stack-deslop` ships in the `cursor-team-kit` plugin, not in pstack. If you don't have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.
+The [Opening a PR playbook](../../skills/stack-poteto-mode/playbooks/opening-a-pr.md) runs `/skill:stack-deslop` on the diff before each commit, and poteto-mode applies [`/skill:stack-unslop`](../../skills/stack-unslop/SKILL.md) to the PR description and commit bodies. `/skill:stack-deslop` ships in the `cursor-team-kit` plugin, not in pstack. If you don't have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.
 
 For prose, `/skill:stack-unslop` takes a target and any extra rules you have:
 

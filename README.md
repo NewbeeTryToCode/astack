@@ -56,7 +56,7 @@ In omp the same skills are `/skill:stack-<name>` (for example `/skill:stack-pote
 
 | | Count | From |
 | --- | --- | --- |
-| Skills | 92 | pstack 58, cursor-team-kit 10, ECC 23, stack 1 |
+| Skills | 93 | pstack 59, cursor-team-kit 10, ECC 23, stack 1 |
 | Commands | 13 | ECC |
 | Agents | 23 | pstack 2, cursor-team-kit 2, ECC 19 |
 | Hooks | 4 events | ECC guardrails: `scripts/stack-hook.js` in Claude Code, the guardrail extension in omp |

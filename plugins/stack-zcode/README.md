@@ -2,7 +2,7 @@
 
 astack's `stack` plugin ported to ZCode: pstack (judgment, verification, the `poteto-mode`
 playbooks), cursor-team-kit (`deslop`, `control-cli`, `control-ui`, `verify-this`) and ECC
-(planning, specialists, security) as 105 `stack-*` skills and 23 `stack-*` agents.
+(planning, specialists, security) as 106 `stack-*` skills and 23 `stack-*` agents.
 
 - every skill keeps its upstream name under the `stack-` prefix, so nothing shadows other skills
 - the Claude Code adapter is replaced by [docs/harness/zcode.md](docs/harness/zcode.md) — read it once per session

@@ -23,9 +23,9 @@ Map the answer to the target level: `max`, `xhigh`, `high`, `medium`.
 
 **(b) Pick the models.** Use the `ask` tool. Offer the detected chat models as options, and mark the strongest reasoning model (the one with the most thinking levels, then the largest context) as recommended for judgment. Offer a fast, cheaper coding model as recommended for code. Ask separately for:
 
-- the code model, used by feature, refactoring, bug-fix, perf-issue, hillclimb, how explorer, why investigators, reflect tooling and swarm workers;
-- the judgment model, used by judgment and prose, the hardest tasks, how explainer, why synthesizer and reflect judgment;
-- optionally a panel primary, used by arena runners, architect runners and interrogate reviewers. Default it to a non-Claude OpenCode model when the judgment model is Claude, so panels do not spend the Claude quota;
+- the code model, used by feature, refactoring, bug-fix, perf-issue, hillclimb and swarm workers;
+- the judgment model, used by judgment and prose;
+- optionally a panel primary, used by arena runners, the arena cross-judge pool and interrogate reviewers. Default it to a non-Claude OpenCode model when the judgment model is Claude, so panels do not spend the Claude quota;
 - optionally a panel extra. Use an OpenCode model. Do not add an `openrouter:` entry unless the operator asks for one;
 - optionally a full interrogate reviewer list as a comma-separated set of exact selectors. One subagent runs per entry. Prefer three or more model families. This list overrides the single interrogate extra.
 

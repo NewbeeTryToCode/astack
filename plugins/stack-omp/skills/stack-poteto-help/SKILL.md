@@ -48,11 +48,11 @@ If cost is the worry, say where the tokens go and how to spend fewer. pstack spe
 
 This port installs in omp from the astack marketplace with `/marketplace add NewbeeTryToCode/astack` and `/marketplace install stack@astack`. Commands take a `stack:` prefix, such as `/stack:plan`, and skills are `/skill:stack-<name>`. The [omp adapter](../../docs/harness/omp.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.
 
-Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/skill:stack-poteto-mode`, `/skill:stack-how`, `/skill:stack-why`, and `/skill:stack-teach`, spawn `stack-*` subagents with the role selector from `~/.omp/agent/RULES.md`; omp's plan mode and loop mode cover those parts.
+Other tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/skill:stack-poteto-mode`, `/skill:stack-how`, and `/skill:stack-teach`, spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.
 
 ## Start a task with `/skill:stack-poteto-mode`
 
-`/skill:stack-poteto-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A step it skips stays in the list as `skip: <reason>`. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](../../docs/guide/02-poteto-mode.md) has examples.
+`/skill:stack-poteto-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](../../docs/guide/02-poteto-mode.md) has examples.
 
 Whether `/skill:stack-poteto-mode` stays on depends on how the user starts it:
 
@@ -71,6 +71,7 @@ The default answer is `/skill:stack-poteto-mode`, which runs most of the others 
 | Do any non-trivial task with rigor | [`/skill:stack-poteto-mode`](../stack-poteto-mode/SKILL.md) |
 | Check that the agent understood their goal and the problem before it starts | [`/skill:stack-in-your-own-words`](../stack-in-your-own-words/SKILL.md) |
 | Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/skill:stack-sharpen`](../stack-sharpen/SKILL.md) |
+| Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/skill:stack-reframe`](../stack-reframe/SKILL.md) |
 | Know how code works now, or where new code should live | [`/skill:stack-how`](../stack-how/SKILL.md) |
 | Know why code is shaped this way, or where a number came from | [`/skill:stack-why`](../stack-why/SKILL.md) |
 | Understand a change or subsystem, explained plainly | [`/skill:stack-teach`](../stack-teach/SKILL.md) |
@@ -109,16 +110,15 @@ Close calls:
 
 - `/skill:stack-how` explains what the code does. `/skill:stack-why` explains the reasons. `/skill:stack-teach` runs one or both and explains the result plainly.
 - `/skill:stack-arena` gives every worker the same brief and merges the best parts. `/skill:stack-swarm` splits work into slices or a race and returns one report.
-- `/skill:stack-architect` implements right after it settles the design. Add "with checkpoint" to review the design before it writes code.
 - `/skill:stack-interrogate` reviews the diff. `/skill:stack-blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.
 - `/skill:stack-recall` rebuilds context across recent chats. `/skill:stack-ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
-- `/skill:stack-figure-it-out` designs one rigorous run. The Orchestrate playbook runs a program that spans days and many PRs. The Autonomous run playbook drives one task to a finish condition.
+- `/skill:stack-figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
 
 Not in pstack:
 
 - `/skill:stack-deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.
 - `/loop` and `/create-skill` are harness built-ins.
-- pstack has no `/orchestrate` skill. Orchestrate is a `/skill:stack-poteto-mode` playbook. If the slash menu shows `/orchestrate`, another plugin provides it.
+- pstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.
 
 ## Playbooks and principles
 
@@ -131,7 +131,7 @@ Playbooks are step lists inside `/skill:stack-poteto-mode`, not skills, so they 
 - "full autopilot on this queue" runs Autopilot-full. "autopilot, don't merge" runs Autopilot-stack.
 - "run the eval playbook" runs Eval.
 
-Without `/skill:stack-poteto-mode`, a phrase such as "babysit this pr" can start the harness's own skill for the same job instead. The Playbooks section of [`poteto-mode`](../stack-poteto-mode/SKILL.md) lists every playbook and when it applies. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
+Without `/skill:stack-poteto-mode`, a phrase such as "babysit this pr" can start the harness's own skill for the same job instead. The Playbooks section of [`poteto-mode`](../stack-poteto-mode/SKILL.md) lists every playbook. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.
 
 pstack has no planning skill. omp's plan mode works alongside it. For work that spans phases or stacked PRs, asking `/skill:stack-poteto-mode` for a plan runs the [Multi-phase plan playbook](../stack-poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/skill:stack-architect` settles it in code first.
 

@@ -50,7 +50,7 @@ flowchart LR
 
 **One owner per concern.** The table in `stack.md` names the owner of each concern. A skill from the other source is used only in the role the table gives it. ECC's language reviewers, for example, are adversaries inside `interrogate`. They do not give their own verdict.
 
-**Plan gate.** The operator prefers to settle a design before code. `poteto-mode` routes Feature, Refactoring, Multi-phase plan, Orchestrate and `figure-it-out` work through ECC's `/stack:plan` and waits for confirmation. This is the one place `stack` overrides pstack's Never Block on the Human principle. Evidence-driven playbooks (bug fix, perf, forensics) keep pstack's behavior.
+**Plan gate.** The operator prefers to settle a design before code. `poteto-mode` routes Feature, Refactoring, Multi-phase plan and `figure-it-out` work through ECC's `/stack:plan` and waits for confirmation. This is the one place `stack` overrides pstack's Never Block on the Human principle. Evidence-driven playbooks (bug fix, perf, forensics) keep pstack's behavior.
 
 **External adversaries.** pstack's `interrogate` depends on models from different families. Claude Code subagents only run Claude models. An `openrouter:<model-id>` panel entry has a non-Claude model propose failures through `scripts/openrouter-adversary.py`, and a Claude executor runs each proposed command. Only a finding whose run shows the failure survives, which is pstack's rule.
 
@@ -75,7 +75,7 @@ flowchart LR
 | 9 | ECC rules installed on request by `/stack:setup-stack` | Plugins cannot ship always-on rules, and rules cost context in every session | Copying rules into `~/.claude` on install |
 | 10 | Plugin name `stack` | Short prefix (`/stack:poteto-mode`) and no clash with an installed `pstack` or `ecc` | Reusing `pstack` |
 | 11 | LF everywhere, `-text` for build output, short cache dirs with a completeness check | A Windows build silently lost 2 files to MAX_PATH and false-drifted 74 files on EOLs; byte-determinism makes check, hashes and patches platform-independent | Normalizing EOLs only inside `tree()`, which masks real drift |
-| 12 | omp support is a generated port, not hand edits | One source tree stays authoritative; the omp adapter, setup scripts and guardrail extension are the only omp-specific files, and `--check` catches drift | Keeping a second copy of 92 skills and 23 agents in sync by hand |
+| 12 | omp support is a generated port, not hand edits | One source tree stays authoritative; the omp adapter, setup scripts and guardrail extension are the only omp-specific files, and `--check` catches drift | Keeping a second copy of 93 skills and 23 agents in sync by hand |
 | 13 | omp model routing is a config rule plus a role block, not a prompt-only convention | omp rejects an unapproved per-call model before spawning, so the route either matches the config or fails closed | Letting the orchestrator pass Claude aliases that omp cannot resolve |
 
 ## Updating upstream

@@ -40,7 +40,7 @@ ECC's own TDD workflow, verification loop, code-review command, PRP flow, Plan C
 
 This overrides the Never Block on the Human principle for one decision: what to build.
 
-For the Feature, Refactoring, Multi-phase plan and Orchestrate playbooks, and whenever `poteto-mode` routes to `figure-it-out`, the gate has two parts. **A plan** is written on every run. **Waiting for approval** is the only part a grant removes.
+For the Feature, Refactoring and Multi-phase plan playbooks, and whenever `poteto-mode` routes to `figure-it-out`, the gate has two parts. **A plan** is written on every run. **Waiting for approval** is the only part a grant removes.
 
 1. Send `poteto-mode`'s first message (the goal in your own words and the smallest change you expect).
 2. Write the plan. Read `<stack>/commands/plan.md` and follow it. Ground the plan in what `how` found, name the data shape, and list the verification each phase ends in, taken from the matched playbook.
@@ -120,7 +120,7 @@ Bundled files mention names that do not exist in omp or in this plugin. `tools/s
 | `create-skill` | Cursor's skill-authoring built-in. Follow `playbooks/authoring-a-skill.md` and write a standard omp `SKILL.md`. |
 | `/visualize` | harness built-in. Draw a Mermaid diagram instead. |
 | `/in-cloud` | Cursor cloud agent. Use a subagent with `isolated: true`. |
-| `/orchestrate` | The Orchestrate playbook of `/skill:stack-poteto-mode`, not a command. |
+| `/orchestrate` | Not a pstack skill; pstack dropped its Orchestrate playbook. Large, multi-PR or unattended work runs the Multi-phase plan playbook or `figure-it-out`. |
 | `shell` | `agent: "task"`, told to use only `Bash`. |
 | `cursor-team-kit` | Bundled here: `deslop`, `control-cli`, `control-ui`, `verify-this`, `run-smoke-tests`, `stack-thermo-nuclear-code-quality-review`, `fix-ci`, `loop-on-ci`, `fix-merge-conflicts`, `check-compiler-errors`. |
 | `/code-review` | `/skill:stack-interrogate` |

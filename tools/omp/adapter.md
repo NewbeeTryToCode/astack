@@ -45,7 +45,7 @@ If the block has no fallback, spawn `agent: "stack-judgment"` with no model and 
 
 ## Plan gate
 
-The plan gate in `docs/harness/stack.md` still applies. Feature, Refactoring, Multi-phase plan, Orchestrate and `figure-it-out` write a plan with `/stack:plan` and wait for the operator. Under a full-autonomy grant, record the plan as the first decision-trail entries and proceed.
+The plan gate in `docs/harness/stack.md` still applies. Feature, Refactoring, Multi-phase plan and `figure-it-out` write a plan with `/stack:plan` and wait for the operator. Under a full-autonomy grant, record the plan as the first decision-trail entries and proceed.
 
 ## External adversaries
 
