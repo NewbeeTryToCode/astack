@@ -40,7 +40,7 @@ ECC's own TDD workflow, verification loop, code-review command, PRP flow, Plan C
 
 This overrides the Never Block on the Human principle for one decision: what to build.
 
-For the Feature, Refactoring, Multi-phase plan and Orchestrate playbooks, and whenever `poteto-mode` routes to `figure-it-out`, the gate has two parts. **A plan** is written on every run. **Waiting for approval** is the only part a grant removes.
+For the Feature, Refactoring and Multi-phase plan playbooks, and whenever `poteto-mode` routes to `figure-it-out`, the gate has two parts. **A plan** is written on every run. **Waiting for approval** is the only part a grant removes.
 
 1. Send `poteto-mode`'s first message (the goal in your own words and the smallest change you expect).
 2. Write the plan. Read the `stack-plan` skill and follow it. Ground the plan in what `how` found, name the data shape, and list the verification each phase ends in, taken from the matched playbook.
@@ -60,10 +60,13 @@ The ZCode adapter's model rows give way to this table. `/stack-setup-stack` writ
 
 | Cursor default | Roles | In stack |
 | --- | --- | --- |
-| `grok-4.7-xhigh-fast` | feature, refactoring, bug-fix, perf-issue, hillclimb, how explorer, why investigators, reflect tooling, swarm workers | `sonnet xhigh` |
-| `claude-opus-5-5-xhigh` | judgment and prose, hardest tasks, how explainer, why synthesizer, reflect judgment | `opus xhigh` |
-| two-model panel | arena runners, arena cross-judge pool, architect runners | `opus xhigh, sonnet xhigh` |
-| two-family panel | interrogate reviewers | `opus xhigh, sonnet xhigh, openrouter:x-ai/grok-4.7` |
+| `claude-opus-5-5-xhigh-fast` | feature, refactoring, bug-fix, perf-issue, hillclimb | `sonnet xhigh` |
+| `claude-opus-5-5-high-fast` | swarm workers | `sonnet xhigh` |
+| `claude-opus-5-5-xhigh-fast` | judgment and prose | `opus xhigh` |
+| three-family panel | arena runners, arena cross-judge pool | `opus xhigh, sonnet xhigh` |
+| three-family panel | interrogate reviewers | `opus xhigh, sonnet xhigh, openrouter:x-ai/grok-4.7` |
+
+pstack retired the `hardest tasks`, `how explorer`, `how explainer`, `why investigators`, `why synthesizer`, `reflect` and `architect runners` roles. `how` now spawns one subagent with no role of its own, `why` and `reflect` spawn none, and `architect` uses the arena roles when it runs **arena**. A line for a retired role is dropped.
 
 Claude panels pair `opus` with `sonnet`. Add `fable xhigh` to a panel line in `/stack-setup-stack` when your account can run Fable. Without usage credits it is refused, and each refusal costs a spawn. When the `Agent` tool rejects a model, follow `poteto-mode`'s rejected-slug rule. A panel entry written `openrouter:<model-id>` is an external adversary.
 
@@ -139,7 +142,7 @@ Bundled files mention names that do not exist in ZCode or in this plugin. `tools
 | `create-skill` | Cursor's skill-authoring built-in. Follow `playbooks/authoring-a-skill.md` and write a standard ZCode `SKILL.md`. |
 | `/visualize` | Cursor built-in. Draw a Mermaid diagram instead. |
 | `/in-cloud` | Cursor cloud agent. Use a subagent with `isolation: "worktree"`. |
-| `/orchestrate` | The Orchestrate playbook of `/stack-poteto-mode`, not a command. |
+| `/orchestrate` | Not a pstack skill; pstack dropped its Orchestrate playbook. Large, multi-PR or unattended work runs the Multi-phase plan playbook or `figure-it-out`. |
 | `shell` | `subagent_type: "general-purpose"`, told to use only `Bash`. |
 | `cursor-team-kit` | Bundled here: `deslop`, `control-cli`, `control-ui`, `verify-this`, `run-smoke-tests`, `thermo-nuclear-code-quality-review`, `fix-ci`, `loop-on-ci`, `fix-merge-conflicts`, `check-compiler-errors`. |
 | `/code-review` | `/stack-interrogate` |

@@ -182,7 +182,8 @@ def generate():
     shutil.copy(ROOT / "tools" / "zcode-adapter.md", OUT / "docs/harness/zcode.md")
     shutil.copytree(SRC / "rules", OUT / "rules")
     shutil.copytree(SRC / "LICENSES", OUT / "LICENSES")
-    write(OUT / "README.md", README)
+    skills, agents = expected_counts()
+    write(OUT / "README.md", README.format(skills=skills, agents=agents))
     for md in OUT.rglob("*.md"):
         fix_links(md, origin_dir_of(md))
 
@@ -205,11 +206,12 @@ def generate():
 def verify():
     out_skills = {p.parent.name for p in OUT.glob("skills/*/SKILL.md")}
     agents = list(OUT.glob("agents/*.md"))
+    want_skills, want_agents = expected_counts()
     problems = []
-    if len(out_skills) != 105:
-        problems.append(f"expected 105 skills (92 + 13 commands), found {len(out_skills)}")
-    if len(agents) != 23:
-        problems.append(f"expected 23 agents, found {len(agents)}")
+    if len(out_skills) != want_skills:
+        problems.append(f"expected {want_skills} skills (skills + commands), found {len(out_skills)}")
+    if len(agents) != want_agents:
+        problems.append(f"expected {want_agents} agents, found {len(agents)}")
     for md in OUT.rglob("*.md"):
         rel = md.relative_to(OUT).as_posix()
         text = md.read_text()
@@ -227,14 +229,19 @@ def verify():
     if problems:
         print(*problems, sep="\n")
         sys.exit(f"verify: {len(problems)} problem(s)")
-    print(f"verify: 105 skills, 23 agents, every link resolves, no unrewritten names")
+    print(f"verify: {want_skills} skills, {want_agents} agents, every link resolves, no unrewritten names")
+
+
+def expected_counts():
+    skills = len(list(SRC.glob("skills/*/SKILL.md"))) + len(list(SRC.glob("commands/*.md")))
+    return skills, len(list(SRC.glob("agents/*.md")))
 
 
 README = """# stack for ZCode
 
 astack's `stack` plugin ported to ZCode: pstack (judgment, verification, the `poteto-mode`
 playbooks), cursor-team-kit (`deslop`, `control-cli`, `control-ui`, `verify-this`) and ECC
-(planning, specialists, security) as 105 `stack-*` skills and 23 `stack-*` agents.
+(planning, specialists, security) as {skills} `stack-*` skills and {agents} `stack-*` agents.
 
 - every skill keeps its upstream name under the `stack-` prefix, so nothing shadows other skills
 - the Claude Code adapter is replaced by [docs/harness/zcode.md](docs/harness/zcode.md) — read it once per session
