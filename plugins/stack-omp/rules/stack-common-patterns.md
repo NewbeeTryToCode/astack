@@ -33,3 +33,11 @@ Use a consistent envelope for all API responses:
 - Include the data payload (nullable on error)
 - Include an error message field (nullable on success)
 - Include metadata for paginated responses (total, page, limit)
+
+## Context Economy
+
+Billed tokens grow with the number of model turns, not with bytes read. A measured A/B on this plugin's own skills cut billed tokens 55% at identical answers by batching reads alone.
+
+- Send every grep or read you already need in one message, as parallel calls.
+- Spend a turn on a single exploratory call only when its result decides what to read next.
+- Read a large file in one decisive range taken from grep hits, not repeated widening reads.

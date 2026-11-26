@@ -302,7 +302,7 @@
     "rules/common/patterns.md": {
       "source": "ecc",
       "path": "rules/common/patterns.md",
-      "sha256": "8a32c0552c8b309e961ef3f68a56ae84b0b1d411c17f23675ec26b685dea5e9a"
+      "sha256": "1168980566e2feb4acac7c4fb6e3a5aa7957c6693f099240edf5dd30b177f1c3"
     },
     "rules/common/security.md": {
       "source": "ecc",
